@@ -9,10 +9,10 @@
 
 | File | Mô tả | Điểm |
 |------|-------|------|
-| `01-case-evidence-matrix.md` | Phân tích 3 case: Stripe (thành công), IBM Watson/MD Anderson (thất bại), Klarna (cảnh báo) | 15 |
+| `01-case-evidence-matrix.md` | Phân tích 3 case: Stripe, IBM Watson, Klarna | 15 |
 | `02-case-comparison.md` | So sánh case + rút bài học cho dashboard | 15 |
-| `03-product-roi-dashboard.md` | Product ROI Dashboard hoàn chỉnh (Parts A-D, v2 sau red-team) | 60 |
-| `04-reflection.md` | Reflection về metric thay đổi: Query Volume → Task Completion Rate | 10 |
+| `03-product-roi-dashboard.md` | Product ROI Dashboard hoàn chỉnh (Parts A-D, v2) | 60 |
+| `04-reflection.md` | Reflection về metric thay đổi | 10 |
 
 ---
 
@@ -36,7 +36,7 @@
 
 **Khuyến nghị:** CONTINUE with GUARDRAILS
 
-**Lý do:** Workflow 1, 2, 3 có signal tốt. Workflow 4 (Stock Transfer) cần cải thiện accuracy từ 78% lên >85% trước khi scale.
+**Lý do:** Workflow 1, 2, 3 có signal tốt. Workflow 4 cần cải thiện accuracy từ 78% lên >85% trước khi scale.
 
 **Metric mạnh nhất:** Workflow 2 Alert Precision (87%) — đo trực tiếp AI detect stock-out đúng, không false alarm.
 
@@ -45,7 +45,7 @@
 ## Key Changes từ v1 → v2 (sau red-team)
 
 1. **CSAT:** Từ single average → CSAT by complexity (Simple 4.4, Complex 3.8)
-2. **Stock Transfer:** Thêm "Suggestion Accuracy" (78%) bên cạnh "Acceptance Rate" (55%)
+2. **Stock Transfer:** Thêm "Suggestion Accuracy" (78%) bên cạnh "Acceptance Rate"
 
 ---
 

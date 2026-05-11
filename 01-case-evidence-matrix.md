@@ -4,45 +4,84 @@
 
 ---
 
-## Case 1: STRIPE (Thành công) - AI Fraud Detection
+## Case 1: Stripe - AI Fraud Detection (Thành công)
 
-| Trường | Nội dung |
-|--------|----------|
-| **AI được dùng trong workflow nào?** | Phát hiện gian lận thanh toán real-time trong quá trình checkout |
-| **Người dùng chính là ai?** | Merchant (người bán) + Stripe (nền tảng) |
-| **Họ đo metric gì?** | - Fraud rate (tỷ lệ gian lận bị chặn)<br>- False positive rate (tỷ lệ chặn nhầm)<br>- Revenue protected ($)<br>- Chargeback rate |
-| **Metric đó chứng minh được gì?** | AI giảm fraud mà không làm ảnh hưởng legitimate customers (low false positive) |
-| **Metric đó chưa chứng minh được gì?** | Tác động dài hạn lên customer trust & retention khi bị false positive nhiều lần |
-| **Thiếu metric nào?** | - CSAT theo nhóm customer bị false positive<br>- Customer trust score theo thời gian<br>- Long-term retention của merchant sau khi bị chặn nhầm |
-| **Bài học cho dashboard** | Cần tách metric theo customer segment (simple/complex case như Klarna). Không chỉ đo "chặn được bao nhiêu fraud" mà phải đo cả "chặn nhầm bao nhiêu legitimate transaction" |
+- **AI được dùng trong workflow nào?**
+  Dùng để phát hiện gian lận thanh toán lúc khách checkout. Mỗi khi có giao dịch, AI sẽ check xem có fraud không.
+
+- **Người dùng chính là ai?**
+  Merchant (người bán hàng online) và cả Stripe luôn. Nhưng mà merchant là người thụ hưởng chính.
+
+- **Họ đo metric gì?**
+  Họ đo mấy cái chính: fraud rate (bao nhiêu fraud bị chặn), false positive rate (bao nhiêu lần chặn nhầm khách tốt), revenue protected (bao nhiêu tiền không bị mất), và chargeback rate.
+
+- **Metric đó chứng minh được gì?**
+  AI它 có thể giảm được fraud mà không ảnh hưởng đến khách hàng bình thường (cái này quan trọng, vì nếu chặn nhầm nhiều thì khách sẽ không mua nữa).
+
+- **Metric đó chưa chứng minh được gì?**
+  Cái em chưa thấy rõ là: sau này khách hàng có tin và tiếp tục mua không, có bị mất khách vì bị chặn nhầm vài lần không.
+
+- **Thiếu metric nào?**
+  - CSAT của nhóm khách bị false positive (bị chặn nhầm)
+  - Customer retention sau khi bị chặn nhầm
+  - Trust score theo thời gian
+
+- **Bài học cho dashboard**
+  Cần tách metric theo segment, không nên gộp chung. Ví dụ như simple transaction vs complex transaction. Cái average nó che mất vấn đề ở nhóm nhỏ.
 
 ---
 
-## Case 2: IBM Watson / MD Anderson (Thất bại) - Oncology Decision Support
+## Case 2: IBM Watson / MD Anderson (Thất bại)
 
-| Trường | Nội dung |
-|--------|----------|
-| **AI được dùng trong workflow nào?** | Hỗ trợ bác sĩ đưa ra phác đồ điều trị ung thư (clinical decision support) |
-| **Người dùng chính là ai?** | Bác sĩ ung thư (oncologist) tại MD Anderson Cancer Center |
-| **Họ đo metric gì?** | - Số lần doctor采纳 AI recommendations<br>- Số lần AI recommendations được override<br>(Public case không công bố rõ metrics) |
-| **Metric đó chứng minh được gì?** | Gần như KHÔNG chứng minh được gì - đây là lý do thất bại |
-| **Metric đó chưa chứng minh được gì?** | - Patient outcome improvement<br>- Doctor productivity improvement<br>- Quality of recommendations<br>- Trust của doctor vào AI |
-| **Thiếu metric nào?** | Gần như TẤT CẢ: patient survival rate, treatment effectiveness, doctor satisfaction, recommendation accuracy (so với gold standard), time-to-treatment |
-| **Bài học cho dashboard** | 1. KHÔNG ĐỦ chỉ đo "số lần dùng AI". Phải đo outcome thật (patient outcome, quality, trust).<br>2. AI trong healthcare cần quality check chặt chẽ, không thể chỉ measure usage.<br>3. Baseline phải có TRƯỚC KHI deploy, không phải guess sau. |
+Đây là case khá nổi tiếng về thất bại của AI trong y tế.
+
+- **AI được dùng trong workflow nào?**
+  Dùng để hỗ trợ bác sĩ ung thư đưa ra phác đồ điều trị. Tưởng tượng bác sĩ hỏi AI "theo em thì nên điều trị thế nào".
+
+- **Người dùng chính là ai?**
+  Bác sĩ ung thư tại MD Anderson Cancer Center.
+
+- **Họ đo metric gì?**
+  Có đo cái gì đó kiểu như "số lần bác sĩ采纳 AI recommendations", "số lần AI bị override". Nhưng mà không công bố rõ ràng gì nhiều.
+
+- **Metric đó chứng minh được gì?**
+  Gần như KHÔNG chứng minh được gì cả. Đây là lý do nó được coi là thất bại.
+
+- **Metric đó chưa chứng minh được gì?**
+  Hầu như tất cả: patient outcome có cải thiện không, bác sĩ có làm việc nhanh hơn không, AI recommendations có chính xác không, bác sĩ có tin AI không.
+
+- **Thiếu metric nào?**
+  Hầu như mọi thứ quan trọng: patient survival rate, treatment effectiveness, doctor satisfaction, recommendation accuracy so với gold standard.
+
+- **Bài học cho dashboard**
+  1. KHÔNG ĐỦ chỉ đo "số lần dùng AI". Phải đo outcome thật.
+  2. Baseline phải có TRƯỚC KHI deploy, không phải guess sau.
+  3. Healthcare cần quality check rất chặt chẽ, không thể chỉ measure usage.
 
 ---
 
-## Case 3: KLARNA (Cảnh báo) - AI Customer Support
+## Case 3: Klarna - AI Customer Support (Cảnh báo)
 
-| Trường | Nội dung |
-|--------|----------|
-| **AI được dùng trong workflow nào?** | AI chatbot trả lời customer support (phân loại, gợi ý, trả lời đơn giản) |
-| **Người dùng chính là ai?** | Customer cần hỗ trợ + support agent |
-| **Họ đo metric gì?** | - Volume: 2.3 triệu conversations<br>- Resolution time: 11 phút → 2 phút<br>- Equivalent: 700 FTE |
-| **Metric đó chứng minh được gì?** | AI xử lý được volume lớn, nhanh hơn |
-| **Metric đó chưa chứng minh được gì?** | - CSAT theo complexity<br>- Repeat inquiry rate<br>- Complaint rate<br>- Trust của customer vào AI |
-| **Thiếu metric nào?** | Quality, trust, value metrics theo segment. Đến 2025 Klarna phải bổ sung human-in-loop cho complex cases |
-| **Bài học cho dashboard** | Speed và volume là tín hiệu tốt nhưng CHƯA ĐỦ. Phải có quality + trust + value đi kèm. |
+- **AI được dùng trong workflow nào?**
+  AI chatbot trả lời customer support, phân loại chat, gợi ý câu trả lời, trả lời đơn giản.
+
+- **Người dùng chính là ai?**
+  Customer cần hỗ trợ + support agent.
+
+- **Họ đo metric gì?**
+  Volume: 2.3 triệu conversations, Resolution time: từ 11 phút xuống 2 phút, Equivalent: 700 FTE.
+
+- **Metric đó chứng minh được gì?**
+  AI xử lý được volume lớn, nhanh hơn nhiều.
+
+- **Metric đó chưa chứng minh được gì?**
+  CSAT theo complexity, repeat inquiry rate, complaint rate, trust của customer vào AI.
+
+- **Thiếu metric nào?**
+  Quality, trust, value theo segment. Đến 2025 Klarna phải bổ sung human-in-loop cho complex cases.
+
+- **Bài học cho dashboard**
+  Speed và volume là tín hiệu tốt nhưng CHƯA ĐỦ. Phải có quality + trust + value đi kèm.
 
 ---
 
