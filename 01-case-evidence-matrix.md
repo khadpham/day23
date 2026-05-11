@@ -1,7 +1,6 @@
 # Case Evidence Matrix
 
 **Học viên:** Phạm Đan Kha | **Mã số:** 2A202600253
-**Phân tích:** Phạm Đan Kha & Kilo
 
 ---
 

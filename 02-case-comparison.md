@@ -1,7 +1,6 @@
 # Case Comparison
 
 **Học viên:** Phạm Đan Kha | **Mã số:** 2A202600253
-**Nhóm:** Phạm Đan Kha & Kilo
 
 ---
 

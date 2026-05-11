@@ -1,7 +1,6 @@
 # Product ROI Dashboard — AI Logistics Commander
 
 **Học viên:** Phạm Đan Kha | **Mã số:** 2A202600253
-**Nhóm:** Phạm Đan Kha & Kilo
 **Product:** AI Logistics Commander — Hệ điều hành Trí tuệ cho Kho vận FMCG
 **Version:** v2 (sau red-team)
 **Date:** 2026-05-11
@@ -172,7 +171,7 @@
 
 ### Decision Memo — AI Logistics Commander
 
-**1. Nhóm khuyến nghị: CONTINUE with GUARDRAILS**
+**1. Tôi khuyến nghị: CONTINUE with GUARDRAILS**
 
 Sản phẩm có signal tốt ở Workflow 1, 2, 3. Workflow 4 (Stock Transfer) còn yếu, cần cải thiện trước khi scale.
 
